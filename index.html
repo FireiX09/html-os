@@ -1,149 +1,106 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>gryc jiri</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: #fafafa;
-            color: #333;
-            line-height: 1.6;
-        }
-        
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 60px 20px;
-        }
-        
-        header {
-            text-align: center;
-            margin-bottom: 60px;
-            padding-bottom: 40px;
-            border-bottom: 2px solid #ff9500;
-        }
-        
-        h1 {
-            font-size: 3rem;
-            font-weight: 300;
-            letter-spacing: -1px;
-            margin-bottom: 10px;
-            color: #1a1a1a;
-        }
-        
-        .subtitle {
-            font-size: 0.95rem;
-            color: #666;
-            font-weight: 400;
-            letter-spacing: 0.5px;
-        }
-        
-        .content {
-            margin-bottom: 60px;
-        }
-        
-        h2 {
-            font-size: 1.3rem;
-            font-weight: 500;
-            margin-bottom: 25px;
-            color: #1a1a1a;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-size: 0.9rem;
-        }
-        
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 40px;
-        }
-        
-        th {
-            background-color: #ff9500;
-            color: white;
-            padding: 15px;
-            text-align: left;
-            font-weight: 500;
-            font-size: 0.9rem;
-            letter-spacing: 0.5px;
-        }
-        
-        td {
-            padding: 15px;
-            border-bottom: 1px solid #e0e0e0;
-        }
-        
-        tr:hover {
-            background-color: #fff9f3;
-        }
-        
-        footer {
-            text-align: center;
-            padding-top: 40px;
-            border-top: 1px solid #e0e0e0;
-            color: #999;
-            font-size: 0.9rem;
-        }
-        
-        .badge {
-            display: inline-block;
-            background-color: #ffe4cc;
-            color: #d97706;
-            padding: 4px 10px;
-            border-radius: 3px;
-            font-size: 0.8rem;
-            font-weight: 500;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veselé Vánoce – Gryč Jiří</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg1: #1b1446;
+    --bg2: #3a1c71;
+    --tree: #1f9d6b;
+    --tree-dark: #137a52;
+    --text: #fff6e0;
+    --gold: #ffd166;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Fredoka", system-ui, sans-serif;
+    color: var(--text);
+    background: linear-gradient(180deg, var(--bg1), var(--bg2) 60%, #d76d77 130%);
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2rem 1rem;
+    overflow-x: hidden;
+    text-align: center;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 8vw, 4.5rem);
+    font-weight: 600;
+    line-height: 1.1;
+    background: linear-gradient(90deg, #ff6b6b, #ffd166, #6bf0c1, #74b9ff, #d68bff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .name { font-size: clamp(1.2rem, 4vw, 1.8rem); opacity: .9; }
+  svg { width: min(70vw, 320px); height: auto; overflow: visible; }
+  .light { animation: blink 2.4s ease-in-out infinite; }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+  .star { animation: glow 3s ease-in-out infinite; transform-origin: 160px 28px; }
+  @keyframes glow { 0%, 100% { filter: drop-shadow(0 0 4px #ffd166); } 50% { filter: drop-shadow(0 0 14px #ffd166); } }
+  .snow {
+    position: fixed; top: -10px; color: #fff; pointer-events: none;
+    animation: fall linear infinite; opacity: .8;
+  }
+  @keyframes fall { to { transform: translateY(105vh) translateX(30px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .light, .star, .snow { animation: none; }
+  }
+</style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>gryc jiri</h1>
-        </header>
-        
-        <div class="content">
-            <h2>Projekty</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Projekt</th>
-                        <th>Popis</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>html-os</strong></td>
-                        <td>Osobní webová stránka</td>
-                        <td><span class="badge">Live</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>grync.fun</strong></td>
-                        <td>Hlavní doména</td>
-                        <td><span class="badge">Live</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Projekt 3</strong></td>
-                        <td>V přípravě...</td>
-                        <td><span class="badge" style="background-color: #dbeafe; color: #0284c7;">Soon</span></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        
-        <footer>
-            <p>Hosted on <a href="https://pages.github.com" style="color: #ff9500; text-decoration: none; font-weight: 500;">GitHub Pages</a></p>
-        </footer>
-    </div>
+
+<h1>Veselé Vánoce</h1>
+
+<svg viewBox="0 0 320 380" role="img" aria-label="Vánoční stromek se světýlky">
+  <polygon class="star" points="160,6 168,26 190,28 173,42 179,64 160,52 141,64 147,42 130,28 152,26" fill="#ffd166"/>
+  <polygon points="160,50 240,140 80,140" fill="#1f9d6b"/>
+  <polygon points="160,100 265,215 55,215" fill="#1b8c5f"/>
+  <polygon points="160,170 290,300 30,300" fill="#137a52"/>
+  <rect x="140" y="300" width="40" height="45" rx="4" fill="#8a5a33"/>
+  <g id="lights"></g>
+</svg>
+
+<p class="name">Gryč Jiří</p>
+
+<script>
+  // světýlka na stromku
+  const colors = ["#ff6b6b", "#ffd166", "#74b9ff", "#d68bff", "#6bf0c1", "#ff9ff3"];
+  const spots = [
+    [160,85],[135,120],[185,115],[105,150],[160,150],[215,150],
+    [130,190],[190,190],[85,215],[240,215],[110,250],[160,235],[210,250],
+    [70,282],[130,285],[190,285],[250,282]
+  ];
+  const g = document.getElementById("lights");
+  spots.forEach(([x, y], i) => {
+    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    c.setAttribute("cx", x);
+    c.setAttribute("cy", y);
+    c.setAttribute("r", 6);
+    c.setAttribute("fill", colors[i % colors.length]);
+    c.setAttribute("class", "light");
+    c.style.animationDelay = (i * 0.37 % 2.4) + "s";
+    g.appendChild(c);
+  });
+
+  // sníh
+  for (let i = 0; i < 40; i++) {
+    const s = document.createElement("div");
+    s.className = "snow";
+    s.textContent = "•";
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.fontSize = 8 + Math.random() * 14 + "px";
+    s.style.animationDuration = 8 + Math.random() * 10 + "s";
+    s.style.animationDelay = -Math.random() * 15 + "s";
+    document.body.appendChild(s);
+  }
+</script>
 </body>
 </html>
